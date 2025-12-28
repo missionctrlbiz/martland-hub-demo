@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { mtnBrighterSans } from '@/fonts/fonts';
+import { mtnBrighterSans, playfairDisplay } from '@/fonts/fonts';
 
 export const metadata: Metadata = {
     title: 'Martland Hub - Your Exclusive Lifestyle Destination',
@@ -40,7 +40,7 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body
-                className={`${mtnBrighterSans.className} ${mtnBrighterSans.variable}`}
+                className={`${mtnBrighterSans.className} ${mtnBrighterSans.variable} ${playfairDisplay.variable}`}
                 suppressHydrationWarning
             >
                 {children}

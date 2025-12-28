@@ -16,7 +16,6 @@ import {
     RefreshCw
 } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
-import { useCart } from '@/hooks/use-cart';
 import { notifications, trendingNews } from '@/lib/mock-data';
 import { getGreeting } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
@@ -55,7 +54,6 @@ const quickAccessItems = [
 
 export default function DashboardPage() {
     const { user } = useAuth();
-    const { getItemCount } = useCart();
     const [marqueeText, setMarqueeText] = useState(trendingNews[0]);
     const [greeting, setGreeting] = useState('Hello');
 

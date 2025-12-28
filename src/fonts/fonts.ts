@@ -1,4 +1,5 @@
 import localFont from 'next/font/local';
+import { Playfair_Display } from 'next/font/google';
 
 /**
  * MTN Brighter Sans
@@ -67,4 +68,10 @@ export const mtnBrighterSans = localFont({
   variable: '--font-mtn-brighter-sans',
   display: 'swap',
   preload: true,
+});
+
+export const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair-display',
+  display: 'swap',
 });

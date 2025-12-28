@@ -31,7 +31,7 @@ export default function RecoveryPage() {
         resolver: zodResolver(recoverySchema),
     });
 
-    const onSubmit = async (data: RecoveryFormData) => {
+    const onSubmit = async () => {
         setIsLoading(true);
         try {
             // Simulate API call
@@ -43,7 +43,7 @@ export default function RecoveryPage() {
             });
 
             setTimeout(() => router.push('/login'), 2000);
-        } catch (error) {
+        } catch {
             toast({
                 title: 'Error',
                 description: 'Something went wrong. Please try again.',

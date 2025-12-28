@@ -216,6 +216,7 @@ function Step1({ name, setName, avatar, setAvatar }: Step1Props) {
                 <div className="relative">
                     <div className="h-32 w-32 rounded-full bg-gradient-to-br from-[#FF8C42] to-[#FF7A2E] flex items-center justify-center">
                         {avatar ? (
+                            // eslint-disable-next-line @next/next/no-img-element
                             <img src={avatar} alt="Avatar" className="h-full w-full rounded-full object-cover" />
                         ) : (
                             <svg className="h-16 w-16 text-white/50" fill="currentColor" viewBox="0 0 24 24">
@@ -223,11 +224,25 @@ function Step1({ name, setName, avatar, setAvatar }: Step1Props) {
                             </svg>
                         )}
                     </div>
+                    <input
+                        id="avatar-input"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                                const url = URL.createObjectURL(file);
+                                setAvatar(url);
+                            }
+                        }}
+                    />
                     <button
                         type="button"
                         aria-label="Upload avatar"
                         title="Upload avatar"
                         className="absolute bottom-0 right-0 h-10 w-10 rounded-full bg-[#FF8C42] text-white flex items-center justify-center shadow-lg hover:bg-[#FF7A2E] transition-colors"
+                        onClick={() => document.getElementById('avatar-input')?.click()}
                     >
                         <Upload className="h-5 w-5" />
                     </button>

@@ -52,7 +52,7 @@ export default function SignupPage() {
 
     const agreeToTerms = watch('agreeToTerms');
 
-    const onSubmit = async (data: SignupFormData) => {
+    const onSubmit = async () => {
         setIsLoading(true);
         try {
             // Simulate API call
@@ -64,7 +64,7 @@ export default function SignupPage() {
             });
 
             setTimeout(() => router.push('/onboarding'), 500);
-        } catch (error) {
+        } catch {
             toast({
                 title: 'Error',
                 description: 'Something went wrong. Please try again.',

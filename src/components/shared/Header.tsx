@@ -30,7 +30,7 @@ export function Header() {
                         Shop
                     </Link>
                     <Link href="/play" className="text-sm font-medium transition-colors hover:text-primary">
-                        Gaming
+                        Play
                     </Link>
                 </nav>
 

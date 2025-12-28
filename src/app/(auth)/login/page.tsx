@@ -57,7 +57,7 @@ export default function LoginPage() {
                     variant: 'destructive',
                 });
             }
-        } catch (error) {
+        } catch {
             toast({
                 title: 'Error',
                 description: 'Something went wrong. Please try again.',
@@ -72,10 +72,10 @@ export default function LoginPage() {
         <div className="space-y-6">
             <div className="space-y-2 text-center">
                 <div className="mx-auto mb-4 flex justify-center">
-                    <Image 
-                        src="/images/favicon.png" 
-                        alt="Martland Hub" 
-                        width={48} 
+                    <Image
+                        src="/images/favicon.png"
+                        alt="Martland Hub"
+                        width={48}
                         height={48}
                         className="h-12 w-12"
                     />

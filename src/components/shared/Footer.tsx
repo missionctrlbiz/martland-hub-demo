@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { Facebook, Instagram, Twitter, Apple, Play } from 'lucide-react';
 
 export function Footer() {
     const [currentYear, setCurrentYear] = useState<number>(2024);
@@ -12,62 +13,91 @@ export function Footer() {
     }, []);
 
     return (
-        <footer className="border-t bg-muted/50">
-            <div className="container py-12">
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-                    <div>
-                        <div className="flex items-center mb-4">
+        <footer className="bg-[#1E1B18] text-white pt-16 pb-8">
+            <div className="container mx-auto px-6">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                    {/* Brand Column */}
+                    <div className="space-y-6">
+                        <div className="flex items-center gap-3">
                             <Image
-                                src="/images/logo.png"
+                                src="/images/logo-light.png"
                                 alt="Martland Hub Logo"
-                                width={140}
-                                height={45}
-                                className="h-10 w-auto"
+                                width={120}
+                                height={40}
+                                className="h-10 w-auto object-contain"
                             />
                         </div>
-                        <p className="text-sm text-muted-foreground">
-                            The ultimate lifestyle destination integrating fitness, beauty, retail, and gaming into one seamless experience.
+                        <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+                            The ultimate lifestyle destination integrating workspaces, fitness, and retail into one seamless experience.
                         </p>
+                        <div className="flex items-center gap-4 pt-2">
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors group">
+                                <Facebook className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                            </a>
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors group">
+                                <Instagram className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                            </a>
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors group">
+                                <Twitter className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                            </a>
+                        </div>
                     </div>
 
+                    {/* Workspace Column */}
                     <div>
-                        <h3 className="font-semibold mb-4">Quick Links</h3>
-                        <ul className="space-y-2 text-sm">
-                            <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
-                            <li><Link href="/membership" className="hover:text-primary">Membership Plans</Link></li>
-                            <li><Link href="/events" className="hover:text-primary">Events Calendar</Link></li>
-                            <li><Link href="/careers" className="hover:text-primary">Careers</Link></li>
+                        <h3 className="text-[#FFA500] font-bold mb-6">Workspace</h3>
+                        <ul className="space-y-4 text-sm text-gray-400">
+                            <li><Link href="#" className="hover:text-white transition-colors">Our Locations</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Membership Plans</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Book a Tour</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Enterprise Solutions</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Broker Partnership</Link></li>
                         </ul>
                     </div>
 
+                    {/* Support Column */}
                     <div>
-                        <h3 className="font-semibold mb-4">Support</h3>
-                        <ul className="space-y-2 text-sm">
-                            <li><Link href="/help" className="hover:text-primary">Help Center</Link></li>
-                            <li><Link href="/privacy" className="hover:text-primary">Privacy Policy</Link></li>
-                            <li><Link href="/terms" className="hover:text-primary">Terms of Service</Link></li>
-                            <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
+                        <h3 className="text-[#FFA500] font-bold mb-6">Support</h3>
+                        <ul className="space-y-4 text-sm text-gray-400">
+                            <li><Link href="#" className="hover:text-white transition-colors">Member Login</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Help Center</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                            <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
                         </ul>
                     </div>
 
+                    {/* App Column */}
                     <div>
-                        <h3 className="font-semibold mb-4">Get the App</h3>
-                        <p className="text-sm text-muted-foreground mb-4">
-                            Experience Martland Hub on the go.
+                        <h3 className="text-[#FFA500] font-bold mb-6">Get the App</h3>
+                        <p className="text-gray-400 text-sm mb-6">
+                            Book desks and rooms on the go.
                         </p>
-                        <div className="space-y-2">
-                            <button className="w-full px-4 py-2 bg-black text-white rounded-lg text-sm font-medium hover:bg-black/90">
-                                Download on the App Store
+                        <div className="space-y-3">
+                            <button className="w-full flex items-center gap-3 bg-white/10 hover:bg-white/20 transition-colors p-3 rounded-xl border border-white/5">
+                                <Apple className="w-8 h-8 text-white" />
+                                <div className="text-left">
+                                    <div className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">Download on the</div>
+                                    <div className="text-sm font-bold text-white">App Store</div>
+                                </div>
                             </button>
-                            <button className="w-full px-4 py-2 bg-black text-white rounded-lg text-sm font-medium hover:bg-black/90">
-                                Get it on Google Play
+                            <button className="w-full flex items-center gap-3 bg-white/10 hover:bg-white/20 transition-colors p-3 rounded-xl border border-white/5">
+                                <Play className="w-8 h-8 text-white fill-current" />
+                                <div className="text-left">
+                                    <div className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">Get it on</div>
+                                    <div className="text-sm font-bold text-white">Google Play</div>
+                                </div>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-                    <p>© {currentYear} Martland Hub Ecosystem. All rights reserved.</p>
+                {/* Bottom Bar */}
+                <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                    <p>© {currentYear} Martland Hub. All rights reserved.</p>
+                    <div className="flex items-center gap-6">
+                        <Link href="#" className="hover:text-white transition-colors">Sitemap</Link>
+                        <Link href="#" className="hover:text-white transition-colors">Accessibility</Link>
+                    </div>
                 </div>
             </div>
         </footer>

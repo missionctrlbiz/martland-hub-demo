@@ -1,7 +1,11 @@
+'use client';
+
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { ArrowRight, Dumbbell, Scissors, ShoppingBag, Gamepad2, Star, TrendingUp } from 'lucide-react';
+import { ArrowRight, Dumbbell, Scissors, ShoppingBag, Gamepad2, Zap } from 'lucide-react';
+import { HeroSlider } from '@/components/marketing/hero-slider';
+import Image from 'next/image';
+import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
 
 const ecosystemCards = [
     {
@@ -10,9 +14,9 @@ const ecosystemCards = [
         description: 'Access premium equipment and expert trainers.',
         icon: Dumbbell,
         href: '/fit',
-        gradient: 'from-green-500 to-emerald-600',
+        gradient: 'from-orange-500 to-red-600',
         badge: '🔥 MARTLAND FIT',
-        image: '/images/gym.jpg',
+        image: '/images/fitness-card (1).webp',
     },
     {
         title: 'Martland Beauty',
@@ -22,7 +26,7 @@ const ecosystemCards = [
         href: '/style',
         gradient: 'from-pink-500 to-rose-600',
         badge: '💅 MARTLAND BEAUTY',
-        image: '/images/beauty.jpg',
+        image: '/images/hero-beauty.png',
     },
     {
         title: 'Martland Shop',
@@ -32,7 +36,7 @@ const ecosystemCards = [
         href: '/shop',
         gradient: 'from-blue-500 to-indigo-600',
         badge: '🛍️ MARTLAND SHOP',
-        image: '/images/shop.jpg',
+        image: '/images/card-shop.png',
     },
     {
         title: 'Martland Play',
@@ -42,279 +46,137 @@ const ecosystemCards = [
         href: '/play',
         gradient: 'from-purple-500 to-violet-600',
         badge: '🎮 MARTLAND PLAY',
-        image: '/images/gaming.jpg',
-    },
-    {
-        title: 'Tech Store',
-        tagline: 'Upgrade.',
-        description: 'The latest gadgets at your fingertips.',
-        icon: ShoppingBag,
-        href: '/shop?category=tech',
-        gradient: 'from-cyan-500 to-blue-600',
-        badge: '💻 TECH STORE',
-        image: '/images/tech.jpg',
+        image: '/images/hero-gaming.png',
     },
 ];
 
-const featuredEvents = [
+const newsUpdates = [
     {
-        title: 'Summer Fitness Challenge 2026',
-        description: 'Join thousands of members in our biggest outdoor cardio event of the year. Prizes, community, and sweat guaranteed.',
-        badge: 'FEATURED EVENT',
-        image: '/images/fitness-event.jpg',
+        title: 'New Martland Hall Opening Soon',
+        category: 'Expansion',
+        image: '/images/shop-hero-bg.png',
     },
     {
-        title: 'Premium Beauty Collection',
-        description: 'Explore our latest skincare and makeup arrivals.',
-        badge: 'NEW ARRIVAL',
-        image: '/images/beauty-products.jpg',
+        title: 'Summer Fitness Challenge Winners',
+        category: 'Community',
+        image: '/images/fitness-card (2).webp',
     },
     {
-        title: 'Regional E-Sports Finals',
-        description: 'Cheer for your favorite teams and win prizes.',
-        badge: 'GAMING',
-        image: '/images/esports.jpg',
+        title: 'Tech Store: iPhone 16 Launch',
+        category: 'Retail',
+        image: '/images/card-shop.png',
     },
     {
-        title: 'Flagship Tech Store Opening',
-        description: 'Experience the next gen hardware.',
-        badge: 'RETAIL',
-        image: '/images/tech-store.jpg',
+        title: 'Esports Tournament: Register Now',
+        category: 'Gaming',
+        image: '/images/hero-gaming.png',
     },
 ];
 
 export default function HomePage() {
+    const [emblaRef] = useEmblaCarousel({ loop: true, align: 'start' }, [Autoplay({ delay: 4000 })]);
+
     return (
-        <div className="flex flex-col">
+        <div className="flex flex-col min-h-screen bg-[#F8F9FA]">
             {/* Hero Section */}
-            <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#001F3F] via-[#002855] to-[#001F3F]">
-                <div className="absolute inset-0 bg-[url('/images/hero-pattern.png')] opacity-10" />
+            <HeroSlider />
 
-                {/* Animated Background Elements */}
-                <div className="absolute top-20 left-10 w-72 h-72 bg-[#FF8C42]/20 rounded-full blur-3xl animate-pulse-soft" />
-                <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#FF8C42]/10 rounded-full blur-3xl animate-pulse-soft-delayed" />
+            {/* Marquee Section */}
+            <div className="bg-black py-3 border-y border-white/10 overflow-hidden">
+                <div className="flex items-center gap-8 animate-marquee whitespace-nowrap text-sm font-bold text-white uppercase tracking-wider">
+                    <span className="flex items-center"><Zap className="h-4 w-4 text-[#FFD700] mr-2" /> Welcome to Martland Hub</span>
+                    <span className="text-white/30">•</span>
+                    <span className="flex items-center">One ID. Infinite Access.</span>
+                    <span className="text-white/30">•</span>
+                    <span className="flex items-center"><Zap className="h-4 w-4 text-[#FFD700] mr-2" /> New Gym Location Opening in Ogba</span>
+                    <span className="text-white/30">•</span>
+                    <span className="flex items-center">Download the App Today</span>
+                    <span className="text-white/30">•</span>
+                    <span className="flex items-center"><Zap className="h-4 w-4 text-[#FFD700] mr-2" /> Flash Sale: 50% Off First Month Membership</span>
+                </div>
+            </div>
 
-                <div className="container relative z-10 text-center text-white px-4 py-20">
-                    <div className="max-w-4xl mx-auto space-y-8">
-                        <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-4">
-                            <Star className="h-4 w-4 mr-2 text-[#FF8C42]" />
-                            <span className="text-sm font-medium">Flash Sale: 50% Off First Month</span>
-                        </div>
-
-                        <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-                            Your Exclusive
-                            <br />
-                            <span className="text-gradient bg-gradient-to-r from-[#FF8C42] to-[#FFD700]">
-                                Lifestyle Destination
-                            </span>
-                        </h1>
-
-                        <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto">
-                            Fitness, Retail, Beauty, and Entertainment.
-                            <br />
-                            <strong className="text-[#FF8C42]">One ID. Infinite Access.</strong>
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                            <Button
-                                size="lg"
-                                className="h-14 px-8 bg-[#FF8C42] hover:bg-[#FF7A2E] text-white text-lg font-semibold shadow-2xl"
-                                asChild
-                            >
-                                <Link href="/signup">
-                                    Explore Services
-                                    <ArrowRight className="ml-2 h-5 w-5" />
-                                </Link>
-                            </Button>
-                            <Button
-                                size="lg"
-                                variant="outline"
-                                className="h-14 px-8 text-lg font-semibold border-white/20 text-white hover:bg-white/10"
-                                asChild
-                            >
-                                <Link href="/login">
-                                    <svg className="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                    </svg>
-                                    Member Login
-                                </Link>
-                            </Button>
-                        </div>
-
-                        <div className="flex items-center justify-center space-x-12 pt-12 text-sm">
-                            <div>
-                                <div className="text-3xl font-bold">10K+</div>
-                                <div className="text-white/60">Active Members</div>
-                            </div>
-                            <div className="w-px h-12 bg-white/20" />
-                            <div>
-                                <div className="text-3xl font-bold">4</div>
-                                <div className="text-white/60">Service Hubs</div>
-                            </div>
-                            <div className="w-px h-12 bg-white/20" />
-                            <div>
-                                <div className="text-3xl font-bold">24/7</div>
-                                <div className="text-white/60">Access</div>
-                            </div>
+            {/* News Slider Section */}
+            <section className="py-16 bg-white">
+                <div className="container mx-auto px-4">
+                    <div className="flex items-center justify-between mb-8">
+                        <h2 className="text-3xl font-extrabold text-gray-900">What&apos;s New</h2>
+                        <div className="flex gap-2">
+                            {/* Navigation buttons could go here */}
                         </div>
                     </div>
-                </div>
 
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-                    <div className="w-6 h-10 border-2 border-white/40 rounded-full flex items-start justify-center p-2">
-                        <div className="w-1 h-2 bg-white/60 rounded-full" />
-                    </div>
-                </div>
-            </section>
-
-            {/* Trending Section */}
-            <section className="py-4 bg-gradient-to-r from-[#FF8C42]/10 to-[#FF7A2E]/10 border-y border-[#FF8C42]/20">
-                <div className="container">
-                    <div className="flex items-center space-x-4 overflow-hidden">
-                        <TrendingUp className="h-5 w-5 text-[#FF8C42] flex-shrink-0" />
-                        <div className="flex items-center space-x-8 animate-marquee">
-                            <span className="font-semibold whitespace-nowrap">🔥 Flash Sale: 50%</span>
-                            <span className="text-muted-foreground">•</span>
-                            <span className="font-semibold whitespace-nowrap">💪 New Gym Opens!</span>
-                            <span className="text-muted-foreground">•</span>
-                            <span className="font-semibold whitespace-nowrap">🎧 Sony WH-1000XM5</span>
-                            <span className="text-muted-foreground">•</span>
-                            <span className="font-semibold whitespace-nowrap">🎮 FIFA Tournament</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Featured Events */}
-            <section className="py-20 bg-background">
-                <div className="container">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        {/* Large Feature */}
-                        <Card className="lg:col-span-2 relative h-96 overflow-hidden group cursor-pointer">
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                            <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
-                                <span className="inline-block px-3 py-1 bg-[#FF8C42] rounded-full text-xs font-semibold mb-4 w-fit">
-                                    FEATURED EVENT
-                                </span>
-                                <h2 className="text-4xl font-bold mb-4">Summer Fitness Challenge 2024</h2>
-                                <p className="text-lg text-white/80 mb-6 max-w-2xl">
-                                    Join thousands of members in our biggest outdoor cardio event of the year. Prizes, community, and sweat guaranteed.
-                                </p>
-                                <Button className="w-fit bg-white text-black hover:bg-white/90">
-                                    Join Now
-                                    <ArrowRight className="ml-2 h-4 w-4" />
-                                </Button>
-                            </div>
-                        </Card>
-
-                        {/* Smaller Features */}
-                        {featuredEvents.slice(1).map((event, index) => (
-                            <Card key={index} className="relative h-64 overflow-hidden group cursor-pointer">
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                                    <span className="inline-block px-3 py-1 bg-[#FF8C42]/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-3 w-fit">
-                                        {event.badge}
-                                    </span>
-                                    <h3 className="text-2xl font-bold mb-2">{event.title}</h3>
-                                    <p className="text-sm text-white/70">{event.description}</p>
+                    <div className="overflow-hidden" ref={emblaRef}>
+                        <div className="flex -ml-4">
+                            {newsUpdates.map((news, index) => (
+                                <div key={index} className="flex-[0_0_85%] md:flex-[0_0_40%] lg:flex-[0_0_30%] min-w-0 pl-4">
+                                    <div className="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+                                        <Image
+                                            src={news.image}
+                                            alt={news.title}
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                                        <div className="absolute bottom-0 left-0 p-6">
+                                            <span className="inline-block px-2 py-1 bg-white/20 backdrop-blur-md rounded text-[10px] font-bold uppercase tracking-wider text-white mb-2">
+                                                {news.category}
+                                            </span>
+                                            <h3 className="text-xl font-bold text-white leading-tight group-hover:text-[#FFD700] transition-colors">
+                                                {news.title}
+                                            </h3>
+                                        </div>
+                                    </div>
                                 </div>
-                            </Card>
-                        ))}
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Ecosystem Section */}
-            <section className="py-20 bg-muted/30">
-                <div className="container">
+            {/* Ecosystem Grid (Flip Cards Concept) */}
+            <section className="py-20 bg-gray-50">
+                <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl md:text-5xl font-bold mb-4">Our Ecosystem</h2>
-                        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                            One ID gives you infinite access to a world of fitness, beauty, retail, and entertainment.
+                        <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-gray-900">Explore The Hub</h2>
+                        <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+                            Your gateway to a connected lifestyle.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                         {ecosystemCards.map((card, index) => {
                             const Icon = card.icon;
                             return (
-                                <Card
-                                    key={index}
-                                    className="group relative overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
-                                >
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-0 group-hover:opacity-10 transition-opacity`} />
-                                    <div className="p-8">
-                                        <div className="flex items-center justify-between mb-6">
-                                            <div className={`h-14 w-14 rounded-xl bg-gradient-to-br ${card.gradient} flex items-center justify-center`}>
-                                                <Icon className="h-7 w-7 text-white" />
+                                <Link href={card.href} key={index} className="group relative h-[320px] perspective-1000">
+                                    <div className="relative w-full h-full transition-all duration-500 transform-style-3d group-hover:rotate-y-12">
+                                        <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-xl">
+                                            <Image
+                                                src={card.image}
+                                                alt={card.title}
+                                                fill
+                                                className="object-cover"
+                                            />
+                                            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
+
+                                            <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-8">
+                                                <div className={`h-16 w-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mb-6 transform group-hover:scale-110 transition-transform duration-300`}>
+                                                    <Icon className="h-8 w-8 text-white" />
+                                                </div>
+                                                <h3 className="text-3xl font-bold text-white mb-2">{card.title}</h3>
+                                                <p className="text-white/80 font-medium">{card.tagline}</p>
+
+                                                <div className="mt-6 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                                    <span className="inline-flex items-center text-sm font-bold text-white border-b-2 border-[#FFD700] pb-1">
+                                                        Enter World <ArrowRight className="ml-2 h-4 w-4" />
+                                                    </span>
+                                                </div>
                                             </div>
-                                            <span className="text-xs font-semibold text-muted-foreground">
-                                                {card.badge}
-                                            </span>
                                         </div>
-                                        <h3 className="text-2xl font-bold mb-2">{card.tagline}</h3>
-                                        <p className="text-muted-foreground mb-6">{card.description}</p>
-                                        <Link
-                                            href={card.href}
-                                            className="inline-flex items-center text-sm font-semibold text-[#FF8C42] group-hover:underline"
-                                        >
-                                            Explore
-                                            <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                                        </Link>
                                     </div>
-                                </Card>
+                                </Link>
                             );
                         })}
-
-                        {/* Coming Soon Card */}
-                        <Card className="relative overflow-hidden flex items-center justify-center p-8 bg-muted/50">
-                            <div className="text-center space-y-4">
-                                <div className="h-16 w-16 mx-auto rounded-full bg-muted flex items-center justify-center">
-                                    <span className="text-3xl">🚀</span>
-                                </div>
-                                <div>
-                                    <h3 className="text-2xl font-bold mb-2">More Coming Soon</h3>
-                                    <p className="text-sm text-muted-foreground">
-                                        We are expanding our ecosystem to bring you more value.
-                                    </p>
-                                </div>
-                                <Button variant="outline" className="mt-4">
-                                    Stay Tuned
-                                </Button>
-                            </div>
-                        </Card>
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA Section */}
-            <section className="py-20 bg-gradient-to-br from-[#001F3F] to-[#003366] text-white">
-                <div className="container text-center">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                        Welcome to the Future of Living
-                    </h2>
-                    <p className="text-xl text-white/80 max-w-2xl mx-auto mb-8">
-                        Fitness, Retail, Beauty, and Entertainment.
-                        <br />
-                        One ID. Infinite Access. Welcome to the digital mall that moves with you.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Button
-                            size="lg"
-                            className="h-14 px-8 bg-[#FF8C42] hover:bg-[#FF7A2E] text-white text-lg font-semibold"
-                            asChild
-                        >
-                            <Link href="/signup">Explore Services</Link>
-                        </Button>
-                        <Button
-                            size="lg"
-                            variant="outline"
-                            className="h-14 px-8 text-lg font-semibold border-white/20 text-white hover:bg-white/10"
-                            asChild
-                        >
-                            <Link href="/login">Member Login</Link>
-                        </Button>
                     </div>
                 </div>
             </section>
