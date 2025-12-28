@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -77,16 +78,14 @@ export default function SignupPage() {
     return (
         <div className="space-y-6">
             <div className="space-y-2 text-center">
-                <div className="mx-auto h-12 w-12 rounded-2xl bg-gradient-accent mb-4 flex items-center justify-center">
-                    <div className="h-8 w-8 text-white">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <circle cx="12" cy="12" r="3" />
-                            <circle cx="12" cy="5" r="1" />
-                            <circle cx="12" cy="19" r="1" />
-                            <circle cx="5" cy="12" r="1" />
-                            <circle cx="19" cy="12" r="1" />
-                        </svg>
-                    </div>
+                <div className="mx-auto mb-4 flex justify-center">
+                    <Image
+                        src="/images/favicon.png"
+                        alt="Martland Hub"
+                        width={48}
+                        height={48}
+                        className="h-12 w-12"
+                    />
                 </div>
                 <h1 className="text-3xl font-bold">Create Account</h1>
                 <p className="text-muted-foreground">

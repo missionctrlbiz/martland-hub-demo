@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Icon Generator - Martland Hub</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #001F3F;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        button {
+            background: #FF8C42;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+        }
+        button:hover {
+            background: #FF7A2E;
+        }
+        .icon-preview {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .icon-item {
+            text-align: center;
+        }
+        .icon-item canvas {
+            display: block;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Martland Hub PWA Icon Generator</h1>
+        <p class="description">Generate all required PWA icons from the uploaded favicon</p>
+        
+        <input type="file" id="fileInput" accept="image/*" style="margin-bottom: 20px;">
+        
+        <div class="icon-preview">
+            <div class="icon-item">
+                <h3>192x192</h3>
+                <canvas id="canvas192" width="192" height="192"></canvas>
+                <button onclick="downloadIcon('canvas192', 'icon-192.png')">Download 192x192</button>
+            </div>
+            
+            <div class="icon-item">
+                <h3>512x512</h3>
+                <canvas id="canvas512" width="512" height="512"></canvas>
+                <button onclick="downloadIcon('canvas512', 'icon-512.png')">Download 512x512</button>
+            </div>
+            
+            <div class="icon-item">
+                <h3>180x180 (Apple)</h3>
+                <canvas id="canvasApple" width="180" height="180"></canvas>
+                <button onclick="downloadIcon('canvasApple', 'apple-icon.png')">Download Apple Icon</button>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button onclick="downloadAll()" style="background: #001F3F;">📦 Download All Icons</button>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        let sourceImage = null;
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        sourceImage = img;
+                        generateAllIcons();
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function generateAllIcons() {
+            if (!sourceImage) return;
+            
+            generateIcon('canvas192', 192);
+            generateIcon('canvas512', 512);
+            generateIcon('canvasApple', 180);
+        }
+
+        function generateIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Fill with brand color
+            ctx.fillStyle = '#001F3F';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Calculate padding (10% of size)
+            const padding = size * 0.1;
+            const imageSize = size - (padding * 2);
+            
+            // Draw image centered with padding
+            ctx.drawImage(sourceImage, padding, padding, imageSize, imageSize);
+            
+            // Optional: Add subtle border
+            ctx.strokeStyle = '#FF8C42';
+            ctx.lineWidth = size * 0.02;
+            ctx.strokeRect(0, 0, size, size);
+        }
+
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadAll() {
+            setTimeout(() => downloadIcon('canvas192', 'icon-192.png'), 100);
+            setTimeout(() => downloadIcon('canvas512', 'icon-512.png'), 300);
+            setTimeout(() => downloadIcon('canvasApple', 'apple-icon.png'), 500);
+        }
+
+        // Auto-load favicon if available
+        window.addEventListener('load', () => {
+            const img = new Image();
+            img.onload = () => {
+                sourceImage = img;
+                generateAllIcons();
+            };
+            img.src = '/images/favicon.png';
+        });
+    </script>
+</body>
+</html>

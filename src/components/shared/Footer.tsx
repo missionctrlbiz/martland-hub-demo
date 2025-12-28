@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function Footer() {
     const [currentYear, setCurrentYear] = useState<number>(2024);
@@ -15,9 +16,14 @@ export function Footer() {
             <div className="container py-12">
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
                     <div>
-                        <div className="flex items-center space-x-2 mb-4">
-                            <div className="h-8 w-8 rounded-lg bg-gradient-accent" />
-                            <span className="text-lg font-bold">Martland Hub</span>
+                        <div className="flex items-center mb-4">
+                            <Image
+                                src="/images/logo.png"
+                                alt="Martland Hub Logo"
+                                width={140}
+                                height={45}
+                                className="h-10 w-auto"
+                            />
                         </div>
                         <p className="text-sm text-muted-foreground">
                             The ultimate lifestyle destination integrating fitness, beauty, retail, and gaming into one seamless experience.

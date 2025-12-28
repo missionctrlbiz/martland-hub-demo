@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -70,7 +71,15 @@ export default function LoginPage() {
     return (
         <div className="space-y-6">
             <div className="space-y-2 text-center">
-                <div className="mx-auto h-12 w-12 rounded-xl bg-gradient-accent mb-4" />
+                <div className="mx-auto mb-4 flex justify-center">
+                    <Image 
+                        src="/images/favicon.png" 
+                        alt="Martland Hub" 
+                        width={48} 
+                        height={48}
+                        className="h-12 w-12"
+                    />
+                </div>
                 <h1 className="text-3xl font-bold">Welcome Back</h1>
                 <p className="text-muted-foreground">
                     Sign in to continue to Martland Hub

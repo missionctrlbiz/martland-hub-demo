@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function AuthLayout({
     children,
 }: {
@@ -10,7 +12,13 @@ export default function AuthLayout({
                 <div className="absolute inset-0 bg-[url('/images/lifestyle.jpg')] bg-cover bg-center opacity-30" />
                 <div className="relative z-10 flex flex-col justify-center h-full p-12 text-white">
                     <div className="space-y-6 max-w-lg">
-                        <div className="h-12 w-12 rounded-xl bg-gradient-accent" />
+                        <Image
+                            src="/images/logo.png"
+                            alt="Martland Hub Logo"
+                            width={160}
+                            height={50}
+                            className="h-12 w-auto brightness-0 invert"
+                        />
                         <h1 className="text-4xl font-bold leading-tight">
                             Welcome to the Future of Lifestyle
                         </h1>
